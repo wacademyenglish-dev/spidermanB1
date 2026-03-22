@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLFLIX | Spider-Man: Brand New Day</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        blackBase: '#050505',
+                        panel: '#111111',
+                        netflixRed: '#E50914',
+                        spideyBlue: '#0052FF',
+                        webGray: '#9CA3AF'
+                    },
+                    fontFamily: {
+                        cinematic: ['"Bebas Neue"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    boxShadow: {
+                        'red-glow': '0 0 30px rgba(229, 9, 20, 0.4)',
+                        'blue-glow': '0 0 30px rgba(0, 82, 255, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* WOLFLIX PREMIUM AESTHETIC */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 80% 20%, rgba(0, 82, 255, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 20% 80%, rgba(229, 9, 20, 0.05) 0%, #050505 60%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .stt-box {
+            background: linear-gradient(90deg, rgba(229,9,20,0.1) 0%, rgba(0,0,0,0) 100%);
+            border-left: 4px solid #E50914;
+        }
+
+        /* JIT Vocab Word */
+        .jit-word {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: #E50914;
+            font-weight: 800;
+            border-bottom: 2px dashed #E50914;
+            transition: all 0.2s ease;
+            padding-bottom: 2px;
+        }
+        .jit-word:hover {
+            color: #fff;
+            text-shadow: 0 0 15px #E50914;
+            background: rgba(229, 9, 20, 0.1);
+        }
+        .jit-word.active { background: #E50914; color: #fff; border-bottom: none; border-radius: 4px; padding: 2px 6px; }
+
+        /* Combat Buttons */
+        .combat-btn { transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); }
+        .combat-btn:hover:not(:disabled) { background: rgba(255,255,255,0.15); border-color: rgba(229, 9, 20, 0.5); transform: translateY(-2px); }
+        .combat-btn.correct { background: #E50914; color: #FFFFFF; font-weight: bold; border-color: #E50914; box-shadow: 0 0 20px rgba(229, 9, 20, 0.4); }
+        .combat-btn.wrong { background: #333333; color: #FFFFFF; border-color: #555; opacity: 0.6; }
+
+        /* Drawer System */
+        .drawer { transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1); }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake-err { animation: shake 0.4s; box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.1) !important; border-color: #fff !important; }
+        .success-flash { box-shadow: inset 0 0 50px rgba(229, 9, 20, 0.3) !important; border-color: #E50914 !important; }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E50914; }
+
+        /* Custom Slider */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 24px; width: 24px;
+            border-radius: 50%; background: #E50914; cursor: pointer;
+            margin-top: -10px; box-shadow: 0 0 15px #E50914; transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: #333; border-radius: 2px; }
+    </style>
+</head>
+<body class="font-body antialiased flex flex-col h-screen overflow-hidden selection:bg-netflixRed selection:text-white">
+
+    <!-- TOP HUD (WOLFLIX) -->
+    <header class="fixed top-0 w-full z-50 glass-panel border-b-0 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-play text-netflixRed text-2xl drop-shadow-red-glow"></i>
+            <span class="font-cinematic text-3xl tracking-widest text-white/90">WOLFLIX</span>
+            <span class="px-2 py-1 text-xs font-mono border border-netflixRed text-netflixRed rounded bg-netflixRed/10 hidden md:block">B1+</span>
+        </div>
+        
+        <div class="flex items-center gap-6 text-sm font-mono font-bold">
+            <div class="flex items-center gap-2" title="Focus (HP)">
+                <i class="fa-solid fa-battery-full text-netflixRed"></i>
+                <span id="hp-text" class="text-white">100%</span>
+            </div>
+            <div class="flex items-center gap-2" title="Score (XP)">
+                <i class="fa-solid fa-spider text-spideyBlue drop-shadow-blue-glow"></i>
+                <span id="xp-text" class="text-white">0</span>
+            </div>
+            <button onclick="toggleFullScreen()" class="text-gray-400 hover:text-white transition-colors ml-2">
+                <i class="fa-solid fa-expand text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main id="engine-stage" class="flex-grow relative pt-24 pb-28 overflow-y-auto w-full z-10 flex flex-col items-center"></main>
+
+    <!-- JIT VOCAB PANEL (Right) -->
+    <div id="jit-panel" class="fixed right-0 top-20 bottom-24 w-[380px] glass-panel border-l border-white/10 z-[5000] translate-x-full drawer p-6 flex flex-col shadow-[-10px_0_30px_rgba(0,0,0,0.8)]">
+        <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+            <h3 class="font-mono text-netflixRed text-sm tracking-widest uppercase font-bold"><i class="fa-solid fa-database mr-2"></i>Subtitle Intel</h3>
+            <button onclick="closeJIT()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+        </div>
+        <div id="jit-content" class="flex-grow overflow-y-auto pr-2"></div>
+    </div>
+
+    <!-- TACTICAL BOARD (Right) -->
+    <div id="tactical-board" class="fixed right-0 top-0 h-full w-[420px] bg-blackBase border-l border-netflixRed/50 z-[6000] translate-x-full drawer flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.9)]">
+        <div class="p-6 glass-panel flex justify-between items-center border-b border-netflixRed/30">
+            <h2 class="font-cinematic text-3xl tracking-wider text-white"><i class="fa-solid fa-pen-nib text-netflixRed mr-3"></i>Tactical Board</h2>
+            <button onclick="toggleDrawer('tactical-board')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-chevron-right text-xl"></i></button>
+        </div>
+        <div class="p-4 bg-netflixRed/10 border-b border-netflixRed/20 flex gap-4">
+            <button onclick="clearNotes()" class="text-xs font-mono font-bold text-netflixRed uppercase tracking-widest hover:text-white transition-colors"><i class="fa-solid fa-trash mr-1"></i>Clear Data</button>
+        </div>
+        <textarea id="t-notes" class="flex-grow w-full bg-transparent p-6 text-white font-mono text-base resize-none focus:outline-none" placeholder="> Input live corrections, vocabulary translations, or whiteboard notes here."></textarea>
+    </div>
+
+    <!-- LESSON MAP (Left) -->
+    <div id="lesson-map" class="fixed left-0 top-0 h-full w-[350px] bg-blackBase border-r border-white/10 z-[6000] -translate-x-full drawer flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.9)]">
+        <div class="p-6 glass-panel flex justify-between items-center border-b border-white/10">
+            <div>
+                <h2 class="font-cinematic text-3xl tracking-wider text-white">Episodes</h2>
+                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mt-1">36 Scenes • B1+</p>
+            </div>
+            <button onclick="toggleDrawer('lesson-map')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-chevron-left text-xl"></i></button>
+        </div>
+        <div id="map-nodes" class="p-4 flex flex-col gap-2 overflow-y-auto"></div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <footer class="fixed bottom-0 w-full z-50 glass-panel border-t-0 px-6 py-4 flex justify-between items-center">
+        <button onclick="toggleDrawer('lesson-map')" class="text-gray-400 hover:text-white transition-colors flex items-center gap-3 font-mono text-xs uppercase tracking-widest font-bold">
+            <i class="fa-solid fa-list-ul text-lg"></i> <span class="hidden sm:inline">Episodes</span>
+        </button>
+        
+        <div class="flex items-center gap-8">
+            <button onclick="prevStep()" id="btn-prev" class="text-gray-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                <i class="fa-solid fa-backward-step text-2xl"></i>
+            </button>
+            <div class="text-center w-24">
+                <span id="current-step-display" class="font-cinematic text-3xl text-white tracking-widest drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">01</span>
+                <span class="text-gray-500 font-cinematic text-2xl">/ 36</span>
+            </div>
+            <button onclick="nextStep()" id="btn-next" class="text-white hover:text-netflixRed transition-colors drop-shadow-red-glow disabled:opacity-30">
+                <i class="fa-solid fa-forward-step text-2xl"></i>
+            </button>
+        </div>
+
+        <button onclick="toggleDrawer('tactical-board')" class="text-gray-400 hover:text-netflixRed transition-colors flex items-center gap-3 font-mono text-xs uppercase tracking-widest font-bold">
+            <span class="hidden sm:inline">Board</span> <i class="fa-solid fa-chalkboard text-lg"></i>
+        </button>
+    </footer>
+
+    <!-- ENGINE LOGIC -->
+    <script>
+        // --- 1. STATE & DATABASES ---
+        let state = { hp: 100, xp: 0, current: 0 };
+
+        const intelDB = {
+            "pretend": { emoji: "🎭", title: "Pretend", type: "Verb", meaning: "To behave as if something is true when you know that it is not.", example: "Pretend like you're not the happiest you've ever been.", followUp: "Did you ever pretend to be sick to miss school?" },
+            "used_to": { emoji: "⏳", title: "Used to", type: "Grammar", meaning: "Indicates an action or state that was true in the past but is NOT true anymore.", example: "We used to know each other.", followUp: "What is something you 'used to' do when you were a child?" },
+            "forget": { emoji: "🧠", title: "Forget", type: "Verb", meaning: "To fail to remember someone or something.", example: "Make everyone forget about me.", followUp: "What is the worst thing you have ever forgotten?" },
+            "whimpering": { emoji: "😭", title: "Whimpering", type: "Verb", meaning: "To make a series of low, weak sounds expressing pain or fear.", example: "Quit your whimpering.", followUp: "Do you whimper when you watch a sad movie?" },
+            "mutate": { emoji: "🧬", title: "Mutate", type: "Verb", meaning: "To change in form or nature, typically biologically.", example: "If DNA is mutating, it would be dangerous.", followUp: "If you could mutate to get one animal ability, what would it be?" },
+            "vulnerable": { emoji: "🎯", title: "Vulnerable", type: "Adjective", meaning: "Exposed to the possibility of being attacked or harmed.", example: "It can leave the spider vulnerable to threats.", followUp: "When do you feel most vulnerable?" },
+            "rebirth": { emoji: "🌅", title: "Rebirth", type: "Noun", meaning: "The process of being born again; a new beginning.", example: "It amounts to a kind of rebirth.", followUp: "Do you believe moving to a new city is a kind of rebirth?" }
+        };
+
+        // --- 2. LESSON DATA (35 SLIDES) ---
+        const lessonData = [
+            // 1. INSTRUCTOR
+            {
+                title: "Instructor's Guide",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-8 fade-in">
+                        <div class="glass-panel p-10 rounded-2xl relative border-t-4 border-netflixRed">
+                            <span class="absolute -top-3 left-6 bg-blackBase px-4 text-netflixRed text-xs font-bold uppercase tracking-widest border border-netflixRed/30 rounded-full py-1">Teacher Only</span>
+                            <h2 class="font-cinematic text-4xl mb-6 text-white tracking-widest">WOLFLIX B1+: BRAND NEW DAY</h2>
+                            <div class="space-y-4 font-body text-gray-300 text-lg">
+                                <p><strong class="text-white">Goal:</strong> Teach "Used to" for past states/habits and Causative "Make" (Make someone do something).</p>
+                                <p><strong class="text-white">Theme:</strong> Memory, Identity, Sacrifice and Rebirth.</p>
+                                <p><strong class="text-white">Strategy:</strong> Use the deep emotional context of Peter Parker being forgotten by everyone to explore the grammar. Engage the student in the moral sliders.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 2. COVER
+            {
+                title: "Episode Cover",
+                html: `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center px-4 fade-in">
+                        <div class="w-full max-w-2xl aspect-video mb-8 rounded-xl shadow-[0_20px_50px_rgba(0,82,255,0.4)] overflow-hidden border border-white/10 relative group">
+                            <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&q=80&w=1000" onerror="this.src='https://placehold.co/1000x562/111/0052FF?text=Spider+Man'" alt="Spider-Man" class="absolute inset-0 w-full h-full object-cover z-10 opacity-70">
+                            <div class="absolute inset-0 flex items-center justify-center z-20">
+                                <h1 class="font-cinematic text-7xl md:text-9xl text-white tracking-widest drop-shadow-[0_5px_15px_rgba(0,0,0,1)] uppercase">Brand New Day</h1>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-2xl mb-8 font-mono uppercase tracking-widest">Spider-Man Fan Trailer</p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <span class="bg-blackBase text-white border border-white/20 px-6 py-2 rounded text-sm font-bold uppercase tracking-widest">B1+ Intermediate</span>
+                            <span class="bg-spideyBlue/20 text-spideyBlue border border-spideyBlue/50 px-6 py-2 rounded text-sm font-bold uppercase tracking-widest">Memory & Identity</span>
+                            <span class="bg-netflixRed/20 text-netflixRed border border-netflixRed/50 px-6 py-2 rounded text-sm font-bold uppercase tracking-widest">Used To / Make</span>
+                        </div>
+                    </div>
+                `
+            },
+            // 3-5. WARMUP
+            {
+                title: "Warmup 1",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-mono font-bold text-sm text-gray-500 uppercase tracking-widest">Scene 1: Memory</h2></div>
+                        <div class="glass-panel p-12 rounded-2xl text-center w-full shadow-[0_10px_40px_rgba(229,9,20,0.15)] border-t-4 border-netflixRed">
+                            <i class="fa-solid fa-brain text-6xl text-white mb-6"></i>
+                            <p class="mb-10 font-cinematic text-5xl md:text-6xl tracking-wide text-white">What is your favorite memory from <span class="text-netflixRed">high school</span>?</p>
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl">
+                                <span class="text-xs font-mono text-netflixRed block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium">"My favorite memory is when..." / "I remember clearly that..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Warmup 2",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-mono font-bold text-sm text-gray-500 uppercase tracking-widest">Scene 2: Identity</h2></div>
+                        <div class="glass-panel p-12 rounded-2xl text-center w-full shadow-lg border-t-4 border-spideyBlue">
+                            <i class="fa-solid fa-user-ninja text-6xl text-spideyBlue mb-6 drop-shadow-blue-glow"></i>
+                            <p class="mb-10 font-cinematic text-5xl md:text-6xl tracking-wide text-white">If nobody remembered you, <span class="text-spideyBlue">who would you be</span>?</p>
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl border-l-spideyBlue">
+                                <span class="text-xs font-mono text-spideyBlue block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium">"If nobody remembered me, I would probably..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Warmup 3",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-mono font-bold text-sm text-gray-500 uppercase tracking-widest">Scene 3: Secrets</h2></div>
+                        <div class="glass-panel p-12 rounded-2xl text-center w-full shadow-lg">
+                            <i class="fa-solid fa-mask text-6xl text-white mb-6"></i>
+                            <p class="mb-10 font-cinematic text-5xl md:text-6xl tracking-wide text-white">Is it hard to keep a <span class="text-gray-400">big secret</span> from your friends?</p>
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl border-l-gray-400">
+                                <span class="text-xs font-mono text-gray-400 block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium">"Yes, it is very hard because..." / "No, I am good at keeping secrets."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 6. VOCABULARY INTRO
+            {
+                title: "Vocab: The Context",
+                html: `
+                    <div class="w-full h-full flex flex-col max-w-5xl mx-auto px-4 py-8 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-cinematic text-6xl text-white mb-2 tracking-widest">Vocabulary Sync</h2>
+                            <p class="text-gray-400 font-mono text-sm uppercase">Click the red words to translate the scenario.</p>
+                        </div>
+                        
+                        <div class="flex-grow glass-panel p-10 md:p-14 rounded-2xl shadow-2xl flex flex-col justify-center w-full border-l-4 border-netflixRed">
+                            <p class="font-body text-3xl leading-relaxed text-gray-200 mb-8">
+                                Peter Parker had to make his friends <span class="jit-word" onclick="revealIntel('forget', this)">forget</span> him. Now, he must <span class="jit-word" onclick="revealIntel('pretend', this)">pretend</span> they don't know each other.
+                            </p>
+                            <p class="font-body text-3xl leading-relaxed text-gray-200 mb-8">
+                                But a new threat is <span class="jit-word" onclick="revealIntel('mutate', this)">mutating</span> in the city. Spider-Man is alone and <span class="jit-word" onclick="revealIntel('vulnerable', this)">vulnerable</span>.
+                            </p>
+                            <p class="font-body text-3xl leading-relaxed text-gray-200">
+                                To survive, he must go through a painful <span class="jit-word" onclick="revealIntel('rebirth', this)">rebirth</span>.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // 7. THE DILEMMA (PRE-WATCH QUESTION)
+            {
+                title: "The Dilemma",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-mono font-bold text-sm text-gray-500 uppercase tracking-widest">Before we watch</h2></div>
+                        <div class="glass-panel p-12 rounded-2xl text-center w-full shadow-[0_10px_40px_rgba(229,9,20,0.15)] border-t-4 border-netflixRed">
+                            <i class="fa-solid fa-user-shield text-6xl text-white mb-6"></i>
+                            <p class="mb-10 font-cinematic text-5xl md:text-6xl tracking-wide text-white">Would you make your friends <span class="text-netflixRed">forget you</span> to protect them?</p>
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl">
+                                <span class="text-xs font-mono text-netflixRed block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium">"Yes, I would do it because..." / "No, I couldn't do that. I would instead..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 8. PRE-WATCH
+            {
+                title: "Pre-Watch",
+                html: `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center px-4 fade-in">
+                        <i class="fa-solid fa-eye text-7xl text-netflixRed mb-8 animate-pulse drop-shadow-red-glow"></i>
+                        <h2 class="font-cinematic text-6xl text-white mb-6 tracking-widest">Watch the Scene</h2>
+                        <p class="font-body text-2xl text-gray-400 max-w-2xl mb-12">Pay attention to Peter's emotions. How does he feel when he talks to MJ?</p>
+                        <button onclick="nextStep()" class="bg-netflixRed text-white font-bold text-xl rounded px-12 py-4 hover:scale-105 transition-transform shadow-red-glow uppercase font-mono tracking-widest">Play Trailer</button>
+                    </div>
+                `
+            },
+            // 8. VIDEO
+            {
+                title: "The Video",
+                html: `
+                    <div class="w-full max-w-5xl mx-auto px-4 py-8 fade-in h-full flex flex-col justify-center">
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/10 bg-black">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/8TZMtslA3UY?start=3&rel=0&modestbranding=1" title="Brand New Day Trailer" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <p class="text-center text-gray-500 mt-6 font-mono text-sm uppercase tracking-widest"><i class="fa-solid fa-video mr-2"></i>Fan Trailer Concept</p>
+                    </div>
+                `
+            },
+            // 9. POST-WATCH ANALYSIS
+            {
+                title: "Post-Watch",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">Scene Analysis</h2>
+                        <div class="glass-panel p-12 rounded-2xl w-full text-left shadow-xl">
+                            <p class="font-body text-2xl text-white mb-8">Why did Peter make everyone forget him?</p>
+                            <div class="bg-black/50 p-6 rounded-xl border border-white/10 mb-8">
+                                <p class="text-white text-xl">Because <strong class="text-netflixRed">something bad</strong> was going to happen, and that was the only way to stop it.</p>
+                            </div>
+                            <div class="stt-box p-6 bg-white/5 rounded-xl border-l-netflixRed">
+                                <span class="text-xs font-mono text-netflixRed block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium">If you had to make that choice to save the world, would you do it?</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 10-13. GRAMMAR
+            {
+                title: "Grammar: Used To",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-cinematic text-6xl text-white tracking-widest mb-4">Past States</h2>
+                            <p class="text-gray-400 font-mono text-sm uppercase">Things that are no longer true.</p>
+                        </div>
+                        <h3 class="font-bold text-3xl text-netflixRed mb-6 font-mono border-b border-white/10 pb-4">1. USED TO 🕰️</h3>
+                        <div class="glass-panel p-10 rounded-2xl shadow-xl">
+                            <p class="text-xl text-white/80 mb-6 font-medium">We use <strong class="text-netflixRed">USED TO + VERB</strong> for a habit or state in the past that is completely finished.</p>
+                            <div class="bg-black/30 p-8 rounded-xl border border-white/5 mb-8 flex flex-col items-center text-center">
+                                <p class="text-3xl font-bold text-white mb-4">"We <span class="text-netflixRed">used to</span> know each other."</p>
+                                <p class="text-white/70 text-lg">(= In the past we were friends. Today, we are not.)</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Grammar: Used To (Neg/Q)",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-cinematic text-6xl text-white tracking-widest mb-4">Past States</h2>
+                        </div>
+                        <h3 class="font-bold text-3xl text-spideyBlue mb-6 font-mono border-b border-white/10 pb-4">2. Negative & Question ❓</h3>
+                        <div class="glass-panel p-10 rounded-2xl shadow-xl">
+                            <p class="text-xl text-white/80 mb-6 font-medium">When we use <strong>did</strong> or <strong>didn't</strong>, we drop the "d". It becomes <strong class="text-spideyBlue">USE TO</strong>.</p>
+                            <div class="bg-black/30 p-8 rounded-xl border border-white/5 mb-6 flex flex-col items-center text-center">
+                                <p class="text-2xl font-bold text-white mb-2">"I didn't <span class="text-spideyBlue">use to</span> live here."</p>
+                            </div>
+                            <div class="bg-black/30 p-8 rounded-xl border border-white/5 mb-8 flex flex-col items-center text-center">
+                                <p class="text-2xl font-bold text-white mb-2">"Did you <span class="text-spideyBlue">use to</span> wear glasses?"</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Grammar: Causative Make",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-cinematic text-6xl text-white tracking-widest mb-4">Forcing Actions</h2>
+                            <p class="text-gray-400 font-mono text-sm uppercase">Causative Verbs</p>
+                        </div>
+                        <h3 class="font-bold text-3xl text-green-500 mb-6 font-mono border-b border-white/10 pb-4">3. MAKE someone DO 🕹️</h3>
+                        <div class="glass-panel p-10 rounded-2xl shadow-xl">
+                            <p class="text-xl text-white/80 mb-6 font-medium">To force someone to do an action: <strong class="text-green-500">MAKE + Person + VERB (No "to")</strong>.</p>
+                            <div class="bg-black/30 p-8 rounded-xl border border-white/5 mb-8 flex flex-col items-center text-center">
+                                <p class="text-3xl font-bold text-white mb-4">"...to <span class="text-green-500">make</span> everyone <span class="text-green-500 underline">forget</span> about me."</p>
+                                <p class="text-white/70 text-lg">(= He forced everyone's memory to erase).</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Grammar: Make vs Let",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-cinematic text-6xl text-white tracking-widest mb-4">Force vs Permission</h2>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="glass-panel p-8 rounded-2xl shadow-xl border-t-4 border-netflixRed">
+                                <p class="text-2xl font-bold text-white mb-4">MAKE (Force)</p>
+                                <p class="text-lg text-white/80 mb-4">"He <strong class="text-netflixRed">made</strong> me <strong class="text-netflixRed">cry</strong>."</p>
+                                <p class="text-sm text-gray-400">He forced the sadness on me.</p>
+                            </div>
+                            <div class="glass-panel p-8 rounded-2xl shadow-xl border-t-4 border-spideyBlue">
+                                <p class="text-2xl font-bold text-white mb-4">LET (Allow)</p>
+                                <p class="text-lg text-white/80 mb-4">"He <strong class="text-spideyBlue">let</strong> me <strong class="text-spideyBlue">cry</strong>."</p>
+                                <p class="text-sm text-gray-400">He gave me permission/space to cry.</p>
+                            </div>
+                        </div>
+                        <div class="stt-box p-6 mt-10 bg-white/5 rounded-xl">
+                            <span class="text-xs font-mono text-netflixRed block mb-2 uppercase tracking-widest">Speak:</span>
+                            <p class="text-white text-xl">What is a movie that makes you cry or laugh?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // 14-23. COMBAT DRILLS (10 Drills)
+            {
+                title: "Drill 1",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Grammar Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-1">
+                            <p class="text-3xl font-body text-white mb-12">"We _____ know each other."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, false, 1)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">use to</button>
+                                <button onclick="checkCombat(this, true, 1)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">used to</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-1">
+                                <p class="text-netflixRed font-bold text-xl">Correct! Affirmative uses "used to".</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 2",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Grammar Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-2">
+                            <p class="text-3xl font-body text-white mb-12">"Did Peter _____ be Spider-Man?"</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, true, 2)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">use to</button>
+                                <button onclick="checkCombat(this, false, 2)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">used to</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-2">
+                                <p class="text-netflixRed font-bold text-xl">Awesome! Drop the 'd' in questions.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 3",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Grammar Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-3">
+                            <p class="text-3xl font-body text-white mb-12">"He made everyone _____ about him."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, false, 3)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">to forget</button>
+                                <button onclick="checkCombat(this, true, 3)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">forget</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-3">
+                                <p class="text-netflixRed font-bold text-xl">Perfect! "Make someone do" (no TO).</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 4",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Logic Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-4">
+                            <p class="text-xl text-gray-400 mb-6">I had a bicycle when I was 10. I don't have it now.</p>
+                            <p class="text-3xl font-body text-white mb-12">"I _____ have a bicycle."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, true, 4)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">used to</button>
+                                <button onclick="checkCombat(this, false, 4)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">was</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-4">
+                                <p class="text-netflixRed font-bold text-xl">Great job!</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 5",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Logic Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-5">
+                            <p class="text-xl text-gray-400 mb-6">My boss forces me to work on Sundays.</p>
+                            <p class="text-3xl font-body text-white mb-12">"My boss _____ me work on Sundays."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, false, 5)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">lets</button>
+                                <button onclick="checkCombat(this, true, 5)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">makes</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-5">
+                                <p class="text-netflixRed font-bold text-xl">Exactly. It's an obligation.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 6",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Vocab Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-6">
+                            <p class="text-3xl font-body text-white mb-12">"Quit your _____." (Crying weakly)</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, true, 6)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">whimpering</button>
+                                <button onclick="checkCombat(this, false, 6)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">mutating</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-6">
+                                <p class="text-netflixRed font-bold text-xl">Correct!</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 7",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Logic Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-7">
+                            <p class="text-xl text-gray-400 mb-6">The action is allowed, not forced.</p>
+                            <p class="text-3xl font-body text-white mb-12">"My mom _____ me play video games."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, true, 7)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">lets</button>
+                                <button onclick="checkCombat(this, false, 7)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">makes</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-7">
+                                <p class="text-netflixRed font-bold text-xl">Yes! "Let" implies permission.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 8",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Grammar Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-8">
+                            <p class="text-3xl font-body text-white mb-12">"He made me _____."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, false, 8)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">cried</button>
+                                <button onclick="checkCombat(this, true, 8)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">cry</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-8">
+                                <p class="text-netflixRed font-bold text-xl">Correct! Base verb after 'make someone'.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 9",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Grammar Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-9">
+                            <p class="text-3xl font-body text-white mb-12">"I didn't _____ like pizza, but now I do."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, true, 9)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">use to</button>
+                                <button onclick="checkCombat(this, false, 9)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">used to</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-9">
+                                <p class="text-netflixRed font-bold text-xl">Excellent.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 10",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-5xl text-white mb-10 tracking-widest">Vocab Check</h2>
+                        <div class="glass-panel p-12 rounded-2xl shadow-2xl" id="drill-10">
+                            <p class="text-3xl font-body text-white mb-12">"It can leave the spider _____ to threats."</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <button onclick="checkCombat(this, false, 10)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">rebirth</button>
+                                <button onclick="checkCombat(this, true, 10)" class="combat-btn text-white p-6 rounded-xl font-bold text-2xl">vulnerable</button>
+                            </div>
+                            <div class="stt-box p-6 mt-10 hidden slide-up text-left glass-panel rounded-xl" id="fb-10">
+                                <p class="text-netflixRed font-bold text-xl">Perfect! Vulnerable means weak/exposed.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 24-26. PRONUNCIATION
+            {
+                title: "Pronunciation: Used To",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest border-b border-white/10 pb-6">Connected Speech</h2>
+                        <div class="glass-panel p-12 rounded-3xl mb-10 shadow-2xl">
+                            <p class="text-2xl text-gray-300 mb-10 font-body">In spoken English, "Used to" blends together.</p>
+                            <div class="flex justify-center items-center mt-8">
+                                <div class="text-center">
+                                    <p class="text-4xl font-bold text-white mb-4">USED TO</p>
+                                    <p class="text-netflixRed font-mono text-5xl">/ yoos - ta /</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Pronunciation: Practice",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">Practice Time!</h2>
+                        <div class="stt-box p-12 glass-panel rounded-3xl shadow-xl">
+                            <span class="text-sm text-netflixRed font-mono font-bold uppercase tracking-widest block mb-6 drop-shadow-sm">Read out loud fast:</span>
+                            <p class="text-white text-4xl font-bold mb-8">"We <span class="text-netflixRed">yoosta</span> know each other."</p>
+                            <p class="text-white text-4xl font-bold mb-8">"I <span class="text-netflixRed">yoosta</span> live there."</p>
+                            <p class="text-white text-4xl font-bold">"He didn't <span class="text-netflixRed">yoosta</span> care."</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Pronunciation: Gonna",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">Gonna vs Going To</h2>
+                        <div class="stt-box p-12 glass-panel rounded-3xl shadow-xl border-l-spideyBlue">
+                            <p class="text-2xl text-gray-300 mb-10 font-body">"Something bad was <strong class="text-spideyBlue">gonna</strong> happen."</p>
+                            <p class="text-white text-3xl font-bold mb-6">"Gonna" is casual for "Going to".</p>
+                            <p class="text-gray-400 text-xl font-medium mt-8 italic">Say it out loud: "It's gonna be okay."</p>
+                        </div>
+                    </div>
+                `
+            },
+            // 27-29. MORAL SLIDER
+            {
+                title: "Moral Slider: Sacrifice",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-12 tracking-widest">The Ultimate Sacrifice</h2>
+                        <div class="glass-panel p-14 rounded-3xl shadow-2xl">
+                            <div class="flex justify-between font-body font-bold text-2xl mb-12">
+                                <span class="text-white drop-shadow-md w-1/2 text-left">Keep your memories 🧠</span>
+                                <span class="text-white drop-shadow-md w-1/2 text-right">Save the world 🌍</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="shadow-lg">
+                            <div class="stt-box p-8 mt-16 text-left glass-panel rounded-2xl">
+                                <span class="text-sm font-mono text-gray-400 font-bold uppercase tracking-widest block mb-3">Speak:</span>
+                                <p class="text-white text-2xl font-medium">"If I had to choose, I would... because..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Moral Slider: Isolation",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-12 tracking-widest">Moving On</h2>
+                        <div class="glass-panel p-14 rounded-3xl shadow-2xl border-t-4 border-spideyBlue">
+                            <div class="flex justify-between font-body font-bold text-2xl mb-12">
+                                <span class="text-spideyBlue drop-shadow-md w-1/2 text-left">Try to fix the past ⏪</span>
+                                <span class="text-white drop-shadow-md w-1/2 text-right">Accept the Rebirth 🌅</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="shadow-lg">
+                            <div class="stt-box p-8 mt-16 text-left glass-panel rounded-2xl border-l-spideyBlue">
+                                <span class="text-sm font-mono text-spideyBlue font-bold uppercase tracking-widest block mb-3">Speak:</span>
+                                <p class="text-white text-2xl font-medium">"When bad things happen, I usually..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Moral Slider: Spider-Man",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-white mb-12 tracking-widest">Peter's Choice</h2>
+                        <div class="glass-panel p-14 rounded-3xl shadow-2xl">
+                            <div class="flex justify-between font-body font-bold text-2xl mb-12">
+                                <span class="text-white drop-shadow-md w-1/2 text-left">He is a true HERO 🦸‍♂️</span>
+                                <span class="text-white drop-shadow-md w-1/2 text-right">He is SELFISH 😒</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="shadow-lg">
+                            <div class="stt-box p-8 mt-16 text-left glass-panel rounded-2xl">
+                                <span class="text-sm font-mono text-gray-400 font-bold uppercase tracking-widest block mb-3">Speak:</span>
+                                <p class="text-white text-2xl font-medium">"I think Peter's choice was... because..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 30-34. SPEAKING
+            {
+                title: "Speaking: Memory",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-brain text-7xl text-netflixRed mb-8 drop-shadow-red-glow"></i>
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">Erase a Memory</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left border border-netflixRed/30 shadow-[0_0_40px_rgba(229,9,20,0.15)]">
+                            <p class="text-gray-300 text-2xl mb-8 font-body">If you could <strong class="text-netflixRed">make</strong> yourself forget one movie or TV show so you could watch it again for the first time, what would it be?</p>
+                            <div class="stt-box p-6 bg-white/5 rounded-xl border-l-netflixRed mt-8">
+                                <span class="text-xs font-mono text-netflixRed block mb-2 uppercase tracking-widest">Speak:</span>
+                                <p class="text-white text-2xl font-medium">"I would make myself forget..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Speaking: Interview",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-microphone text-7xl text-white mb-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"></i>
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">Interview the Teacher</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left shadow-2xl">
+                            <p class="text-gray-300 text-2xl mb-8 font-body">Ask your teacher 2 questions using the grammar:</p>
+                            <ul class="space-y-6 text-white text-2xl font-body font-bold ml-6">
+                                <li>👉 What did you <span class="text-spideyBlue">use to</span> watch on TV when you were a kid?</li>
+                                <li>👉 What is a song that <span class="text-netflixRed">makes</span> you cry?</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Speaking: Roleplay",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-masks-theater text-7xl text-spideyBlue mb-8 drop-shadow-blue-glow"></i>
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">Roleplay: Peter & MJ</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left shadow-2xl border-l-4 border-spideyBlue">
+                            <p class="text-white text-2xl mb-8 font-body">You are Peter Parker. You are trying to talk to MJ, but she doesn't know you.</p>
+                            <p class="text-gray-300 text-xl font-body mb-6">Tell her you <strong class="text-spideyBlue">used to</strong> be friends, but you had to <strong class="text-spideyBlue">make</strong> everyone forget.</p>
+                            <div class="bg-black/50 p-6 rounded-xl border border-white/10 mt-8">
+                                <p class="text-spideyBlue font-bold mb-2">Peter:</p>
+                                <p class="text-white italic text-xl">"MJ, listen to me. We used to..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Speaking: Rebirth",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-sun text-7xl text-white mb-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"></i>
+                        <h2 class="font-cinematic text-6xl text-white mb-10 tracking-widest">The Rebirth</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left shadow-2xl">
+                            <p class="text-white text-2xl mb-8 font-body">"And for those spiders who make it through, it amounts to a kind of... Rebirth."</p>
+                            <p class="text-gray-300 text-xl font-body mb-6">Have you ever felt a "rebirth" in your life? (Changing schools, moving to a new city, getting a new job).</p>
+                            <div class="stt-box p-6 bg-white/5 rounded-xl border-l-white mt-8">
+                                <p class="text-white text-xl font-medium">"Yes, when I moved to... I felt like..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "The Heartbreak",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-cinematic text-6xl text-netflixRed mb-10 tracking-widest drop-shadow-red-glow">Read it with emotion</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-center shadow-2xl border-2 border-netflixRed/50">
+                            <p class="font-body text-4xl text-white italic leading-relaxed">
+                                "And sometimes Spider-Man has to do the hard thing, even if it breaks Peter Parker's heart."
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // 35. FINAL
+            {
+                title: "Episode Complete",
+                html: `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center px-4 fade-in">
+                        <i class="fa-solid fa-spider text-8xl text-spideyBlue mb-8 drop-shadow-blue-glow"></i>
+                        <h1 class="font-cinematic text-7xl md:text-9xl text-white mb-6 tracking-widest drop-shadow-lg uppercase">Episode Complete</h1>
+                        <p class="text-white/70 text-2xl mb-12 font-body font-medium">Brand New Day achieved.</p>
+                        
+                        <div class="flex gap-16 mb-16 glass-panel p-10 rounded-3xl shadow-2xl border border-white/10">
+                            <div class="flex flex-col items-center">
+                                <span class="text-white/50 text-sm uppercase tracking-widest font-bold mb-3 font-mono">Focus (HP)</span>
+                                <span id="final-hp" class="text-white text-5xl font-black drop-shadow-md font-body">100%</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-spideyBlue text-sm uppercase tracking-widest font-bold mb-3 font-mono">Score (XP)</span>
+                                <span id="final-xp" class="text-white text-5xl font-black drop-shadow-md font-body">0</span>
+                            </div>
+                        </div>
+                        <button onclick="location.reload()" class="bg-netflixRed text-white font-bold text-xl rounded px-16 py-5 hover:scale-105 transition-transform shadow-red-glow uppercase font-mono tracking-widest">Next Episode</button>
+                    </div>
+                `,
+                onLoad: () => {
+                    document.getElementById('final-hp').innerText = state.hp + "%";
+                    document.getElementById('final-xp').innerText = state.xp;
+                }
+            }
+        ];
+
+        // --- 3. ENGINE LOGIC ---
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else if (document.exitFullscreen) document.exitFullscreen();
+        }
+
+        function updateHUD() {
+            document.getElementById('hp-text').innerText = state.hp + "%";
+            document.getElementById('xp-text').innerText = state.xp;
+        }
+
+        function takeDamage(amount) {
+            state.hp = Math.max(0, state.hp - amount);
+            updateHUD();
+            document.body.classList.add('shake-err');
+            setTimeout(() => document.body.classList.remove('shake-err'), 400);
+            if (state.hp <= 0) { 
+                alert("Game Over! Out of Focus."); 
+                location.reload(); 
+            }
+        }
+
+        function gainXP(amount) { state.xp += amount; updateHUD(); }
+
+        function renderMap() {
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = lessonData.map((step, i) => {
+                let color = i === state.current ? 'text-netflixRed font-bold' : (i < state.current ? 'text-white' : 'text-gray-500');
+                return `
+                <div class="flex items-center justify-between p-3 rounded cursor-pointer hover:bg-white/5 transition-colors" onclick="jumpTo(${i})">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-mono w-4 text-right ${i === state.current ? 'text-netflixRed' : 'text-gray-500'}">${i + 1}</span>
+                        <span class="text-sm font-body ${color}">${step.title}</span>
+                    </div>
+                    ${i === state.current ? '<i class="fa-solid fa-play text-netflixRed text-xs"></i>' : ''}
+                </div>
+            `}).join('');
+        }
+
+        function renderStep() {
+            closeJIT();
+            const stage = document.getElementById('engine-stage');
+            stage.innerHTML = lessonData[state.current].html;
+            
+            let displayNum = state.current + 1;
+            document.getElementById('current-step-display').innerText = displayNum < 10 ? `0${displayNum}` : displayNum;
+            document.getElementById('btn-prev').disabled = state.current === 0;
+            document.getElementById('btn-next').disabled = state.current === lessonData.length - 1;
+            
+            if (lessonData[state.current].onLoad) lessonData[state.current].onLoad();
+            renderMap();
+            updateHUD();
+        }
+
+        function nextStep() { if (state.current < lessonData.length - 1) { state.current++; renderStep(); } }
+        function prevStep() { if (state.current > 0) { state.current--; renderStep(); } }
+        function jumpTo(idx) { state.current = idx; renderStep(); toggleDrawer('lesson-map'); }
+
+        function toggleDrawer(id) {
+            const drawers = ['lesson-map', 'jit-panel', 'tactical-board'];
+            drawers.forEach(drawerId => {
+                const drawer = document.getElementById(drawerId);
+                if (!drawer) return;
+                
+                if (drawerId === id) {
+                    if (drawer.classList.contains('translate-x-full') || drawer.classList.contains('-translate-x-full')) {
+                        drawer.classList.remove('translate-x-full', '-translate-x-full');
+                    } else {
+                        if (id === 'lesson-map') drawer.classList.add('-translate-x-full');
+                        else drawer.classList.add('translate-x-full');
+                    }
+                } else {
+                    if (drawerId === 'lesson-map') drawer.classList.add('-translate-x-full');
+                    else drawer.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        function clearNotes() {
+            document.getElementById('t-notes').value = '';
+            document.getElementById('t-notes').focus();
+        }
+
+        function revealIntel(key, el = null) {
+            const data = intelDB[key];
+            if (!data) return;
+            
+            if (el) {
+                document.querySelectorAll('.jit-word').forEach(r => r.classList.remove('active'));
+                el.classList.add('active');
+            }
+            
+            document.getElementById('jit-content').innerHTML = `
+                <div class="flex flex-col items-center text-center mb-8 fade-in">
+                    <span class="text-7xl mb-6 drop-shadow-lg">${data.emoji}</span>
+                    <h2 class="font-cinematic tracking-widest text-4xl text-white mb-2 drop-shadow-md">${data.title}</h2>
+                    <span class="text-netflixRed font-mono text-xs uppercase tracking-widest">${data.type}</span>
+                </div>
+                <div class="mb-6 slide-up">
+                    <p class="text-gray-400 text-xs uppercase font-mono tracking-widest mb-2">Meaning</p>
+                    <p class="text-white text-xl font-body leading-relaxed">${data.meaning}</p>
+                </div>
+                <div class="bg-black/50 p-6 rounded-xl slide-up border-l-2 border-netflixRed" style="animation-delay: 0.1s">
+                    <p class="text-netflixRed text-xs uppercase font-mono tracking-widest mb-2">Subtitle</p>
+                    <p class="text-white text-lg italic font-body">"${data.example}"</p>
+                </div>
+                ${data.followUp ? `
+                <div class="stt-box p-6 mt-6 bg-white/5 rounded-xl shadow-lg slide-up" style="animation-delay: 0.2s">
+                    <span class="text-xs text-netflixRed uppercase font-mono tracking-widest mb-2 block">Speak:</span>
+                    <p class="text-white text-base font-body italic">"${data.followUp}"</p>
+                </div>
+                ` : ''}
+            `;
+            document.getElementById('jit-panel').classList.remove('translate-x-full');
+        }
+        
+        function closeJIT() { 
+            document.getElementById('jit-panel').classList.add('translate-x-full'); 
+            document.querySelectorAll('.jit-word').forEach(r => r.classList.remove('active'));
+        }
+
+        function checkCombat(btn, isCorrect, num) {
+            const btns = btn.parentElement.querySelectorAll('.combat-btn');
+            btns.forEach(b => { b.disabled = true; if(b !== btn) b.style.opacity = '0.3'; });
+            
+            if (isCorrect) {
+                btn.classList.add('correct');
+                gainXP(20);
+                document.getElementById(`drill-${num}`).classList.add('success-flash');
+                setTimeout(() => document.getElementById(`drill-${num}`).classList.remove('success-flash'), 500);
+                document.getElementById(`fb-${num}`).classList.remove('hidden');
+            } else {
+                btn.classList.add('wrong');
+                takeDamage(15);
+                setTimeout(() => {
+                    btns.forEach(b => { if(!b.classList.contains('wrong')){ b.disabled = false; b.style.opacity = '1'; } });
+                }, 600);
+            }
+        }
+
+        window.onload = renderStep;
+    </script>
+</body>
+</html>
